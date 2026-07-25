@@ -1,0 +1,16 @@
+.DS_Store
+*.xcuserstate
+*.xcuserdatad/
+xcuserdata/
+DerivedData/
+build/
+.build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.xcarchive
+Lampa.xcodeproj/
+fastlane_out/
+ExportConfig/*.mobileprovision
+.env
+.env.local
