@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halation Film Camera — Shoot on film</title>
+<meta name="description" content="A film-inspired iPhone camera. Eight hand-built looks, graded live in the viewfinder and baked into every photo and video at capture. No editing, no uploads, entirely on device.">
+<meta name="theme-color" content="#0C0C0E">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Halation Film Camera — Shoot on film">
+<meta property="og:description" content="A film-inspired iPhone camera. Eight hand-built looks, graded live in the viewfinder and baked into every photo and video at capture. No editing, no uploads, entirely on device.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mitre88.github.io/lampa/">
+<meta property="og:site_name" content="Halation Film Camera">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="Halation — home">
+      <svg class="aperture brand__mark" viewBox="0 0 100 100" role="img" aria-hidden="true" focusable="false">
+        <g>
+          <path class="blade-a" d="M50 2 A48 48 0 0 1 91.57 26 L63.86 42 Z"/>
+          <path class="blade-b" d="M91.57 26 A48 48 0 0 1 91.57 74 L63.86 58 Z"/>
+          <path class="blade-a" d="M91.57 74 A48 48 0 0 1 50 98 L50 66 Z"/>
+          <path class="blade-b" d="M50 98 A48 48 0 0 1 8.43 74 L36.14 58 Z"/>
+          <path class="blade-a" d="M8.43 74 A48 48 0 0 1 8.43 26 L36.14 42 Z"/>
+          <path class="blade-b" d="M8.43 26 A48 48 0 0 1 50 2 L50 34 Z"/>
+        </g>
+        <circle class="rim" cx="50" cy="50" r="16"/>
+      </svg>
+      <span class="brand__name">Halation</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="support.html">Support</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO — mirrors the app's splash: the iris opens, the wordmark settles -->
+  <section class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <svg class="aperture hero__mark" viewBox="0 0 100 100" role="img" aria-label="Halation aperture mark">
+        <defs>
+          <mask id="iris">
+            <rect x="0" y="0" width="100" height="100" fill="#fff"/>
+            <circle class="iris-hole" cx="50" cy="50" r="16" fill="#000"/>
+          </mask>
+        </defs>
+        <g class="blades" mask="url(#iris)">
+          <path class="blade-a" d="M50 2 A48 48 0 0 1 91.57 26 L63.86 42 Z"/>
+          <path class="blade-b" d="M91.57 26 A48 48 0 0 1 91.57 74 L63.86 58 Z"/>
+          <path class="blade-a" d="M91.57 74 A48 48 0 0 1 50 98 L50 66 Z"/>
+          <path class="blade-b" d="M50 98 A48 48 0 0 1 8.43 74 L36.14 58 Z"/>
+          <path class="blade-a" d="M8.43 74 A48 48 0 0 1 8.43 26 L36.14 42 Z"/>
+          <path class="blade-b" d="M8.43 26 A48 48 0 0 1 50 2 L50 34 Z"/>
+        </g>
+        <circle class="rim iris-hole" cx="50" cy="50" r="16"/>
+      </svg>
+
+      <h1 class="hero__wordmark">Halation</h1>
+      <p class="hero__tagline meter">Shoot on film</p>
+      <p class="hero__lead">
+        A film camera for iPhone. The grade is applied <strong>live in the viewfinder</strong>
+        and baked into the file at the moment of capture — no editing afterward,
+        no sliders to undo, nothing uploaded anywhere.
+      </p>
+
+      <ul class="hero__chips">
+        <li class="chip"><span class="chip__dot" aria-hidden="true"></span>8 film looks</li>
+        <li class="chip chip--rec"><span class="chip__dot" aria-hidden="true"></span>Photo &amp; video</li>
+        <li class="chip"><span class="chip__dot" aria-hidden="true"></span>100% on device</li>
+        <li class="chip"><span class="chip__dot" aria-hidden="true"></span>iOS 18+</li>
+      </ul>
+    </div>
+
+    <div class="film-leader" aria-hidden="true">
+      <div class="film-leader__track">
+        <span class="film-leader__frame"><b>01</b> Load a roll</span>
+        <span class="film-leader__frame"><b>02</b> Pick a look</span>
+        <span class="film-leader__frame"><b>03</b> Frame it</span>
+        <span class="film-leader__frame"><b>04</b> Shoot</span>
+        <span class="film-leader__frame"><b>05</b> Wind on</span>
+        <span class="film-leader__frame"><b>06</b> Develop</span>
+        <span class="film-leader__frame"><b>07</b> Keep the good ones</span>
+        <span class="film-leader__frame">ISO 400 · 36 EXP · COLOUR NEG</span>
+      </div>
+      <div class="film-leader__sprockets"></div>
+    </div>
+  </section>
+
+  <!-- STATEMENT -->
+  <section class="section" aria-labelledby="baked">
+    <div class="wrap statement">
+      <div>
+        <p class="meter">The whole idea</p>
+        <h2 class="statement__quote" id="baked">
+          You see the photograph before you take it — and what you took
+          is <em>exactly</em> what you saw.
+        </h2>
+        <p class="statement__note">
+          Each of the eight stocks is a recipe of some twenty parameters — white
+          balance, tone, channel mix, split tone, grain, halation, vignette —
+          evaluated on every frame the sensor hands over, before it is ever
+          written to disk.
+        </p>
+      </div>
+      <dl>
+        <div>
+          <dt>Live in the viewfinder</dt>
+          <dd>Tone curve, colour, grain, halation and vignette are rendered on the
+            live preview, not previewed as a thumbnail. What is on the glass is the file.</dd>
+        </div>
+        <div>
+          <dt>Baked in at capture</dt>
+          <dd>The look is written into the photo or video the instant you press the
+            shutter. There is no edit step, no export queue, no second version to manage.</dd>
+        </div>
+        <div>
+          <dt>Recipes, not filters</dt>
+          <dd>Each look is a full film recipe — white balance, contrast, black lift,
+            channel mixing, split tone, grain and halation — not a colour wash on top.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- THE EIGHT LOOKS -->
+  <section class="section" aria-labelledby="looks-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="meter">Eight stocks</span>
+        <h2 id="looks-title">The roll</h2>
+        <p>Eight looks, hand-built one at a time. Original recipes — no borrowed
+          film-stock branding, no presets bought in bulk.</p>
+      </div>
+
+      <ul class="looks">
+        <li class="look">
+          <div class="look__swatch sw-neutral" aria-hidden="true"><span class="look__index">01</span></div>
+          <div>
+            <h3 class="look__name">Neutral</h3>
+            <p class="look__spec">Clean · True to life</p>
+          </div>
+          <p class="look__desc">The straight frame. Honest colour, a whisper of grain,
+            almost no vignette — shoot this when you want no look at all.</p>
+        </li>
+        <li class="look">
+          <div class="look__swatch sw-emulsion" aria-hidden="true"><span class="look__index">02</span></div>
+          <div>
+            <h3 class="look__name">Emulsion</h3>
+            <p class="look__spec">Fine grain · Warm · Soft</p>
+          </div>
+          <p class="look__desc">Warm highlights, lifted blacks and a soft roll-off.
+            Skin looks kind; afternoon light looks like memory.</p>
+        </li>
+        <li class="look">
+          <div class="look__swatch sw-pixel" aria-hidden="true"><span class="look__index">03</span></div>
+          <div>
+            <h3 class="look__name">Pixel</h3>
+            <p class="look__spec">Cool green · Punchy · Crisp</p>
+          </div>
+          <p class="look__desc">Cooled white balance, hard contrast and a green cast in
+            the shadows. Streets, concrete, weather.</p>
+        </li>
+        <li class="look">
+          <div class="look__swatch sw-nocturne" aria-hidden="true"><span class="look__index">04</span></div>
+          <div>
+            <h3 class="look__name">Nocturne</h3>
+            <p class="look__spec">Night stock · Teal · Halation</p>
+          </div>
+          <p class="look__desc">A teal night stock with heavy red halation — every bright
+            light bleeds a warm ring, the way tungsten does on real film.</p>
+        </li>
+        <li class="look">
+          <div class="look__swatch sw-silver" aria-hidden="true"><span class="look__index">05</span></div>
+          <div>
+            <h3 class="look__name">Silver</h3>
+            <p class="look__spec">Rich grain · Black &amp; white</p>
+          </div>
+          <p class="look__desc">Monochrome with real weight: deep blacks, bright
+            separation and coarse grain that survives the shadows.</p>
+        </li>
+        <li class="look">
+          <div class="look__swatch sw-faded" aria-hidden="true"><span class="look__index">06</span></div>
+          <div>
+            <h3 class="look__name">Faded</h3>
+            <p class="look__spec">Soft grain · Matte · Muted</p>
+          </div>
+          <p class="look__desc">Low contrast, milky blacks, desaturated colour. A print
+            that has been in a drawer since the nineties.</p>
+        </li>
+        <li class="look">
+          <div class="look__swatch sw-vivid" aria-hidden="true"><span class="look__index">07</span></div>
+          <div>
+            <h3 class="look__name">Vivid</h3>
+            <p class="look__spec">Ultra fine · Saturated · Bold</p>
+          </div>
+          <p class="look__desc">Crushed blacks, near-invisible grain and colour turned
+            all the way up. Blue hour, painted walls, flags.</p>
+        </li>
+        <li class="look">
+          <div class="look__swatch sw-cross" aria-hidden="true"><span class="look__index">08</span></div>
+          <div>
+            <h3 class="look__name">Cross</h3>
+            <p class="look__spec">Chemical · Cross-process</p>
+          </div>
+          <p class="look__desc">Wrong chemistry on purpose: teal shadows, acid-yellow
+            highlights, channels pulled apart. Unrepeatable by accident.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" aria-labelledby="camera-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="meter">The camera</span>
+        <h2 id="camera-title">Built like a body, not an app</h2>
+      </div>
+
+      <div class="bento">
+        <article class="card card--wide">
+          <span class="meter">Film roll counter</span>
+          <h3>Load a roll. Watch it run out.</h3>
+          <p>Load 24 or 36 frames and the counter ticks down as you shoot. When the roll
+            is full you develop it — the ritual that makes you slow down and actually
+            look. Not for you? Switch to unlimited frames and the counter steps aside.</p>
+          <p class="counter"><span class="counter__value">27</span><span class="counter__of">/ 36 EXP</span></p>
+        </article>
+
+        <article class="card card--narrow">
+          <span class="meter">Photo &amp; video</span>
+          <h3>One grade, both media</h3>
+          <p>Video gets the same recipe as stills — same curve, same grain, same
+            halation — written into the recording as it happens.</p>
+        </article>
+
+        <article class="card card--half">
+          <span class="meter">Fine tuning</span>
+          <h3>Two dials, live</h3>
+          <p>Grain and contrast ride on top of the chosen look and update in the
+            viewfinder as you move them. Two controls, because a camera should not
+            have twenty.</p>
+        </article>
+
+        <article class="card card--half">
+          <span class="meter">Film strip</span>
+          <h3>Your developed frames</h3>
+          <p>Captures land in an in-app film strip you can scroll through. The keepers
+            get saved out to your own Photos library, on your say-so.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY STRIP -->
+  <section class="section" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <div class="strip">
+        <span class="meter">Privacy</span>
+        <h2 id="privacy-title">Nothing leaves the phone.</h2>
+        <p>Every frame is captured, graded and stored on your device. There is no
+          account to make, no server to talk to, and no code in the app that would know
+          how to send your photographs anywhere.</p>
+        <ul class="strip__facts">
+          <li>No accounts</li>
+          <li>No ads</li>
+          <li>No analytics</li>
+          <li>No tracking</li>
+          <li>No third-party SDKs</li>
+          <li>No network calls</li>
+        </ul>
+        <p><a class="link" href="privacy.html">Read the full privacy policy</a></p>
+      </div>
+
+      <dl class="req">
+        <div>
+          <dt>Device</dt>
+          <dd>iPhone only</dd>
+        </div>
+        <div>
+          <dt>System</dt>
+          <dd>iOS 18 or later</dd>
+        </div>
+        <div>
+          <dt>Hardware</dt>
+          <dd>Camera required</dd>
+        </div>
+        <div>
+          <dt>Internet</dt>
+          <dd>Not required</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <svg class="aperture brand__mark" viewBox="0 0 100 100" role="img" aria-hidden="true" focusable="false">
+        <g>
+          <path class="blade-a" d="M50 2 A48 48 0 0 1 91.57 26 L63.86 42 Z"/>
+          <path class="blade-b" d="M91.57 26 A48 48 0 0 1 91.57 74 L63.86 58 Z"/>
+          <path class="blade-a" d="M91.57 74 A48 48 0 0 1 50 98 L50 66 Z"/>
+          <path class="blade-b" d="M50 98 A48 48 0 0 1 8.43 74 L36.14 58 Z"/>
+          <path class="blade-a" d="M8.43 74 A48 48 0 0 1 8.43 26 L36.14 42 Z"/>
+          <path class="blade-b" d="M8.43 26 A48 48 0 0 1 50 2 L50 34 Z"/>
+        </g>
+        <circle class="rim" cx="50" cy="50" r="16"/>
+      </svg>
+      <span class="brand__name">Halation</span>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="support.html">Support</a></li>
+      </ul>
+    </nav>
+    <p class="site-footer__legal">
+      © 2026 Alejandro Hernandez Mitre<br>
+      <a href="mailto:vamosmexico2018.ahm@gmail.com">vamosmexico2018.ahm@gmail.com</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
