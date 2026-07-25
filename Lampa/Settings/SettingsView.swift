@@ -82,7 +82,7 @@ struct SettingsView: View {
                 } header: {
                     Text("About")
                 } footer: {
-                    Text("Lampa — a film-inspired camera. Every look is applied on-device and baked into your photos and videos at capture.")
+                    Text("Halation — a film-inspired camera. Every look is applied on-device and baked into your photos and videos at capture.")
                 }
             }
             .scrollContentBackground(.hidden)

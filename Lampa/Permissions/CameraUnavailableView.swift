@@ -79,9 +79,9 @@ struct CameraUnavailableView: View {
     private var message: String {
         switch reason {
         case .denied:
-            return "Lampa needs the camera to shoot. Turn it on in Settings and your film looks will be waiting."
+            return "Halation needs the camera to shoot. Turn it on in Settings and your film looks will be waiting."
         case .noCamera:
-            return "This device doesn't have a camera Lampa can use. You can still browse and manage your film strip."
+            return "This device doesn't have a camera Halation can use. You can still browse and manage your film strip."
         }
     }
 

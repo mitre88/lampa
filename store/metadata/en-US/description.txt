@@ -1,4 +1,4 @@
-Lampa is a film-inspired camera for people who miss the way photos used to feel.
+Halation is a film-inspired camera for people who miss the way photos used to feel.
 
 Point it at the world and see your shot the way it will actually look — the film grade is applied live in the viewfinder and baked into every photo and video the moment you capture. No editing afterward, no endless sliders.
 
@@ -26,6 +26,6 @@ YOUR FILM STRIP
 Every frame develops into a tidy in-app gallery, tagged with the look you shot it on, and saves to your photo library.
 
 PRIVATE BY DESIGN
-Everything happens on your device. Lampa has no accounts, no ads, and collects no data. Your photos are yours.
+Everything happens on your device. Halation has no accounts, no ads, and collects no data. Your photos are yours.
 
 Shoot on film again.

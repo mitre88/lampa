@@ -1,1 +1,1 @@
-film,camera,analog,retro,vintage,35mm,grain,filter,aesthetic,disposable,filmroll,photo,video
+analog,retro,vintage,35mm,grain,filmroll,disposable,aesthetic,darkroom,lomo,filter,photo,video

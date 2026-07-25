@@ -30,7 +30,7 @@ struct SplashView: View {
                     .shadow(color: Palette.amber.opacity(0.4), radius: 30)
 
                 VStack(spacing: 8) {
-                    Text("Lampa")
+                    Text("Halation")
                         .font(.lampaWordmark(46))
                         .foregroundStyle(Palette.ink)
                         .tracking(1)

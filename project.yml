@@ -27,7 +27,8 @@ targets:
     info:
       path: Lampa/Info.plist
       properties:
-        CFBundleDisplayName: Lampa
+        CFBundleDisplayName: Halation
+        CFBundleName: Halation
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         LSRequiresIPhoneOS: true
@@ -40,9 +41,9 @@ targets:
         UIStatusBarStyle: UIStatusBarStyleLightContent
         UIViewControllerBasedStatusBarAppearance: true
         ITSAppUsesNonExemptEncryption: false
-        NSCameraUsageDescription: "Lampa uses the camera to compose and capture your film-style photos and videos."
-        NSMicrophoneUsageDescription: "Lampa uses the microphone to record sound while filming video."
-        NSPhotoLibraryAddUsageDescription: "Lampa saves the photos and videos you develop to your photo library."
+        NSCameraUsageDescription: "Halation uses the camera to compose and capture your film-style photos and videos."
+        NSMicrophoneUsageDescription: "Halation uses the microphone to record sound while filming video."
+        NSPhotoLibraryAddUsageDescription: "Halation saves the photos and videos you develop to your photo library."
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.mitre88.lampa

@@ -1,4 +1,4 @@
-First release of Lampa.
+First release of Halation.
 
 • Eight hand-built film looks, applied live and baked into every capture
 • Photo and video with the same grade
