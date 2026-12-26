@@ -296,6 +296,12 @@ summary:focus-visible,
 .chip__dot { width: 5px; height: 5px; border-radius: 50%; background: var(--amber); flex: none; }
 .chip--rec .chip__dot { background: var(--record); }
 
+/* ---------- App Store badge ---------- */
+.store-badge { display: block; width: fit-content; flex: none; }
+.store-badge img { width: auto; height: 44px; }
+.hero .store-badge { margin: var(--space-m) auto 0; }
+.hero .store-badge img { height: 54px; }
+
 /* orchestrated load: iris opens, wordmark settles, chips stagger in */
 @keyframes iris-open { from { r: 46; } to { r: 16; } }
 @keyframes glow-swell {
