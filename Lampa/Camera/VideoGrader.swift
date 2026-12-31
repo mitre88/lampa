@@ -22,9 +22,9 @@ enum VideoGrader {
         let engine = FilmEngine.shared
 
         let composition = AVMutableVideoComposition(asset: asset) { request in
-            let source = request.sourceImage.clampedToExtent()
-            let output = engine.process(source, profile: profile, adjust: adjust)
-                .cropped(to: request.sourceImage.extent)
+            // The look sizes its glow and vignette from the frame, so the frame
+            // must stay finite: clamping it here makes both radii infinite.
+            let output = engine.process(request.sourceImage, profile: profile, adjust: adjust)
             request.finish(with: output, context: nil)
         }
 

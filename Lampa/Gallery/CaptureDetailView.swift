@@ -34,6 +34,7 @@ struct CaptureDetailView: View {
                             .frame(maxWidth: .infinity)
                         infoBar
                     }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             }
         }

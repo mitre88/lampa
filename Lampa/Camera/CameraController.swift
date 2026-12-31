@@ -225,7 +225,11 @@ nonisolated final class CameraController: NSObject, @unchecked Sendable {
 
     func capturePhoto() {
         sessionQueue.async { [weak self] in
-            guard let self, self.session.isRunning, self.session.outputs.contains(self.photoOutput) else { return }
+            guard let self else { return }
+            guard self.session.isRunning, self.session.outputs.contains(self.photoOutput) else {
+                self.onError?("The camera is not ready.")
+                return
+            }
             let settings = AVCapturePhotoSettings(format: [AVVideoCodecKey: AVVideoCodecType.hevc])
             settings.photoQualityPrioritization = .quality
             if let device = self.deviceInput?.device, device.isFlashAvailable {
@@ -328,6 +332,8 @@ nonisolated extension CameraController: AVCaptureFileOutputRecordingDelegate {
     func fileOutput(_ output: AVCaptureFileOutput, didFinishRecordingTo outputFileURL: URL,
                     from connections: [AVCaptureConnection], error: Error?) {
         onRecordingStateChange?(false)
+        // Picks up a turn that happened while the clip kept its own angle.
+        sessionQueue.async { [weak self] in self?.configureConnections() }
         if let error {
             onError?("Recording failed: \(error.localizedDescription)")
             return
