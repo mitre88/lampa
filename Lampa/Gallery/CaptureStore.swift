@@ -120,6 +120,76 @@ final class CaptureStore {
         try? data.write(to: indexURL, options: .atomic)
     }
 
+    #if DEBUG
+    func installScreenshotFixtures() {
+        guard ScreenshotMode.current != nil else { return }
+
+        struct Fixture {
+            let id: UUID
+            let name: String
+            let profileID: String
+        }
+
+        let fixtures: [Fixture] = [
+            Fixture(id: UUID(uuidString: "A1000000-0000-4000-8000-000000000001")!,
+                    name: "sample_portrait.png", profileID: "emulsion"),
+            Fixture(id: UUID(uuidString: "A1000000-0000-4000-8000-000000000002")!,
+                    name: "sample_street.png", profileID: "nocturne"),
+            Fixture(id: UUID(uuidString: "A1000000-0000-4000-8000-000000000003")!,
+                    name: "sample_nature.png", profileID: "vivid"),
+            Fixture(id: UUID(uuidString: "A1000000-0000-4000-8000-000000000004")!,
+                    name: "sample_interior.png", profileID: "faded"),
+            Fixture(id: UUID(uuidString: "A1000000-0000-4000-8000-000000000005")!,
+                    name: "sample_stilllife.png", profileID: "silver"),
+            Fixture(id: UUID(uuidString: "A1000000-0000-4000-8000-000000000006")!,
+                    name: "sample_desk.png", profileID: "pixel")
+        ]
+
+        for capture in captures {
+            try? FileManager.default.removeItem(at: assetURL(for: capture))
+            try? FileManager.default.removeItem(at: thumbURL(for: capture))
+        }
+
+        let calendar = Calendar(identifier: .gregorian)
+        let baseDate = calendar.date(from: DateComponents(
+            timeZone: TimeZone(secondsFromGMT: 0),
+            year: 2026,
+            month: 7,
+            day: 24,
+            hour: 19,
+            minute: 41
+        ))!
+
+        captures = fixtures.enumerated().compactMap { index, fixture in
+            let sourceURL = ScreenshotMode.fixturesDirectory.appendingPathComponent(fixture.name)
+            guard let image = UIImage(contentsOfFile: sourceURL.path),
+                  let data = image.jpegData(compressionQuality: 0.94) else { return nil }
+
+            let assetName = "\(fixture.id.uuidString).jpg"
+            let thumbName = "\(fixture.id.uuidString)_thumb.jpg"
+            try? data.write(to: capturesDir.appendingPathComponent(assetName), options: .atomic)
+
+            if let thumbnail = downsample(image, to: 500),
+               let thumbnailData = thumbnail.jpegData(compressionQuality: 0.8) {
+                try? thumbnailData.write(
+                    to: capturesDir.appendingPathComponent(thumbName),
+                    options: .atomic
+                )
+            }
+
+            return Capture(
+                id: fixture.id,
+                date: baseDate.addingTimeInterval(TimeInterval(-index * 540)),
+                profileID: fixture.profileID,
+                isVideo: false,
+                assetFileName: assetName,
+                thumbFileName: thumbName
+            )
+        }
+        persist()
+    }
+    #endif
+
     private func downsample(_ image: UIImage, to maxPixel: CGFloat) -> UIImage? {
         guard let data = image.jpegData(compressionQuality: 1),
               let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
