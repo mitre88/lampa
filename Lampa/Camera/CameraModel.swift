@@ -41,6 +41,12 @@ final class CameraModel {
     private var store: CaptureStore?
     private var didConfigure = false
 
+    // Rotation of the preview and everything captured from it.
+    @ObservationIgnored private var captureDevice: AVCaptureDevice?
+    @ObservationIgnored private weak var previewLayer: CALayer?
+    @ObservationIgnored private var rotation: AVCaptureDevice.RotationCoordinator?
+    @ObservationIgnored private var rotationObservation: NSKeyValueObservation?
+
     var selectedProfile: FilmProfile { profiles[min(selectedIndex, profiles.count - 1)] }
 
     // MARK: - Lifecycle
@@ -132,8 +138,35 @@ final class CameraModel {
         controller.onRecordingStateChange = { [weak self] recording in
             Task { @MainActor in self?.isRecording = recording }
         }
+        controller.onDeviceChange = { [weak self] deviceID in
+            Task { @MainActor in
+                self?.captureDevice = AVCaptureDevice(uniqueID: deviceID)
+                self?.followRotation()
+            }
+        }
         controller.onError = { [weak self] message in
             Task { @MainActor in self?.errorMessage = message }
+        }
+    }
+
+    // MARK: - Rotation
+
+    func attachPreview(_ layer: CALayer) {
+        previewLayer = layer
+        followRotation()
+    }
+
+    /// Follows the angle that keeps the image upright in the window. It needs
+    /// both the camera and the layer, so it starts over when either changes.
+    private func followRotation() {
+        rotationObservation = nil
+        guard let captureDevice, let previewLayer else { return }
+        let coordinator = AVCaptureDevice.RotationCoordinator(device: captureDevice, previewLayer: previewLayer)
+        rotation = coordinator
+        controller.setRotationAngle(coordinator.videoRotationAngleForHorizonLevelPreview)
+        rotationObservation = coordinator.observe(\.videoRotationAngleForHorizonLevelPreview, options: .new) { [controller] _, change in
+            guard let angle = change.newValue else { return }
+            controller.setRotationAngle(angle)
         }
     }
 

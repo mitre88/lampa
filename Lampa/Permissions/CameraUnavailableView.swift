@@ -19,45 +19,61 @@ struct CameraUnavailableView: View {
             Palette.filmBlack.ignoresSafeArea()
             Palette.lampGlow.opacity(0.35).ignoresSafeArea()
 
-            VStack(spacing: 20) {
-                ApertureMark(openness: 0.18, glow: false)
-                    .frame(width: 88, height: 88)
-                    .opacity(0.9)
-
-                VStack(spacing: 8) {
-                    Text(title)
-                        .font(.system(size: 22, weight: .bold))
-                        .foregroundStyle(Palette.ink)
-                    Text(message)
-                        .font(.system(size: 15))
-                        .foregroundStyle(Palette.inkSecondary)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.horizontal, 40)
-                }
-
-                VStack(spacing: 12) {
-                    if reason == .denied {
-                        Button(action: openSystemSettings) {
-                            actionLabel("Open Settings")
-                        }
+            GeometryReader { geo in
+                if let fold = geo.fold, fold.splits {
+                    FoldSplit(fold: fold) { explanation } second: { actions }
+                } else {
+                    VStack(spacing: 20) {
+                        explanation
+                        actions
+                            .padding(.top, 6)
                     }
-                    Button(action: onOpenGallery) {
-                        Text("View film strip")
-                            .font(.system(size: 16, weight: .semibold))
-                            .foregroundStyle(Palette.amber)
-                            .padding(.vertical, 14)
-                            .frame(maxWidth: .infinity)
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                    .strokeBorder(Palette.chromeStroke)
-                            )
-                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
-                .padding(.horizontal, 40)
-                .padding(.top, 6)
             }
         }
+    }
+
+    private var explanation: some View {
+        VStack(spacing: 20) {
+            ApertureMark(openness: 0.18, glow: false)
+                .frame(width: 88, height: 88)
+                .opacity(0.9)
+
+            VStack(spacing: 8) {
+                Text(title)
+                    .font(.system(size: 22, weight: .bold))
+                    .foregroundStyle(Palette.ink)
+                Text(message)
+                    .font(.system(size: 15))
+                    .foregroundStyle(Palette.inkSecondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 40)
+            }
+        }
+    }
+
+    private var actions: some View {
+        VStack(spacing: 12) {
+            if reason == .denied {
+                Button(action: openSystemSettings) {
+                    actionLabel("Open Settings")
+                }
+            }
+            Button(action: onOpenGallery) {
+                Text("View film strip")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(Palette.amber)
+                    .padding(.vertical, 14)
+                    .frame(maxWidth: .infinity)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .strokeBorder(Palette.chromeStroke)
+                    )
+            }
+        }
+        .padding(.horizontal, 40)
     }
 
     private func actionLabel(_ text: String) -> some View {

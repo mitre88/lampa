@@ -27,54 +27,83 @@ struct OnboardingView: View {
             Palette.filmBlack.ignoresSafeArea()
             Palette.lampGlow.opacity(0.5).ignoresSafeArea()
 
-            VStack(alignment: .leading, spacing: 0) {
-                Spacer(minLength: 24)
-
-                ApertureMark(openness: 1)
-                    .frame(width: 64, height: 64)
-                    .padding(.bottom, 22)
-                    .opacity(appear ? 1 : 0)
-                    .offset(y: appear ? 0 : 12)
-
-                Text("Welcome to Lampa")
-                    .font(.system(size: 34, weight: .bold))
-                    .foregroundStyle(Palette.ink)
-                Text("A film-inspired camera for natural, nostalgic photos and videos.")
-                    .font(.system(size: 17))
-                    .foregroundStyle(Palette.inkSecondary)
-                    .padding(.top, 6)
-                    .fixedSize(horizontal: false, vertical: true)
-
-                VStack(spacing: 22) {
-                    ForEach(Array(benefits.enumerated()), id: \.offset) { index, item in
-                        BenefitRow(symbol: item.symbol, title: item.title, detail: item.detail)
-                            .opacity(appear ? 1 : 0)
-                            .offset(y: appear ? 0 : 18)
-                            .animation(.spring(response: 0.5, dampingFraction: 0.85).delay(0.15 + Double(index) * 0.08), value: appear)
+            GeometryReader { geo in
+                if let fold = geo.fold, fold.splits {
+                    FoldSplit(fold: fold) {
+                        welcome
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                            .padding(28)
+                    } second: {
+                        VStack(spacing: 0) {
+                            Spacer(minLength: 0)
+                            benefitList
+                            Spacer(minLength: 20)
+                            startButton
+                        }
+                        .padding(28)
                     }
+                } else {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Spacer(minLength: 24)
+                        welcome
+                        benefitList
+                            .padding(.top, 34)
+                        Spacer(minLength: 20)
+                        startButton
+                    }
+                    .padding(.horizontal, 28)
+                    .padding(.vertical, 24)
                 }
-                .padding(.top, 34)
-
-                Spacer(minLength: 20)
-
-                Button(action: {
-                    Haptics.success()
-                    onDone()
-                }) {
-                    Text("Start shooting")
-                        .font(.system(size: 17, weight: .semibold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 16)
-                        .background(Palette.amber, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                        .foregroundStyle(Palette.filmBlack)
-                }
-                .padding(.bottom, 8)
-                .accessibilityHint("Opens the camera")
             }
-            .padding(.horizontal, 28)
-            .padding(.vertical, 24)
         }
         .onAppear { withAnimation(.spring(response: 0.6, dampingFraction: 0.85)) { appear = true } }
+    }
+
+    private var welcome: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ApertureMark(openness: 1)
+                .frame(width: 64, height: 64)
+                .padding(.bottom, 22)
+                .opacity(appear ? 1 : 0)
+                .offset(y: appear ? 0 : 12)
+
+            Text("Welcome to Halation")
+                .font(.system(size: 34, weight: .bold))
+                .foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            Text("A film-inspired camera for natural, nostalgic photos and videos.")
+                .font(.system(size: 17))
+                .foregroundStyle(Palette.inkSecondary)
+                .padding(.top, 6)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private var benefitList: some View {
+        VStack(spacing: 22) {
+            ForEach(Array(benefits.enumerated()), id: \.offset) { index, item in
+                BenefitRow(symbol: item.symbol, title: item.title, detail: item.detail)
+                    .opacity(appear ? 1 : 0)
+                    .offset(y: appear ? 0 : 18)
+                    .animation(.spring(response: 0.5, dampingFraction: 0.85).delay(0.15 + Double(index) * 0.08), value: appear)
+            }
+        }
+    }
+
+    private var startButton: some View {
+        Button(action: {
+            Haptics.success()
+            onDone()
+        }) {
+            Text("Start shooting")
+                .font(.system(size: 17, weight: .semibold))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 16)
+                .background(Palette.amber, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .foregroundStyle(Palette.filmBlack)
+        }
+        .padding(.bottom, 8)
+        .accessibilityHint("Opens the camera")
     }
 }
 
