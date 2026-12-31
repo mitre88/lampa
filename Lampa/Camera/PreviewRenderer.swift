@@ -98,9 +98,21 @@ nonisolated final class PreviewRenderer: NSObject, MTKViewDelegate, @unchecked S
 
 struct MetalPreviewView: UIViewRepresentable {
     let renderer: PreviewRenderer
+    /// Reports the layer once it is on screen, which is when its rotation is known.
+    var onSurface: (CALayer) -> Void = { _ in }
+
+    final class Surface: MTKView {
+        var onSurface: (CALayer) -> Void = { _ in }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            if window != nil { onSurface(layer) }
+        }
+    }
 
     func makeUIView(context: Context) -> MTKView {
-        let view = MTKView(frame: .zero, device: renderer.device)
+        let view = Surface(frame: .zero, device: renderer.device)
+        view.onSurface = onSurface
         view.delegate = renderer
         view.colorPixelFormat = .bgra8Unorm
         view.framebufferOnly = false

@@ -21,10 +21,20 @@ struct CaptureDetailView: View {
         ZStack {
             Palette.filmBlack.ignoresSafeArea()
 
-            VStack {
-                content
-                    .frame(maxWidth: .infinity)
-                infoBar
+            GeometryReader { geo in
+                if let fold = geo.fold, fold.splits {
+                    FoldSplit(fold: fold) {
+                        content
+                    } second: {
+                        infoBar
+                    }
+                } else {
+                    VStack {
+                        content
+                            .frame(maxWidth: .infinity)
+                        infoBar
+                    }
+                }
             }
         }
         .navigationBarTitleDisplayMode(.inline)

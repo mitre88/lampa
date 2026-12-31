@@ -40,6 +40,9 @@ nonisolated final class CameraController: NSObject, @unchecked Sendable {
     private var currentMode: Mode = .photo
     private var currentPosition: AVCaptureDevice.Position = .back
     private var configured = false
+    /// Turns the sensor's image upright in the window. A portrait iPhone always
+    /// uses 90; on iPhone Duo it depends on how the open device is held.
+    private var rotationAngle: CGFloat = 90
 
     // Look state, guarded because it is read on the video queue.
     private let lookLock = NSLock()
@@ -55,6 +58,8 @@ nonisolated final class CameraController: NSObject, @unchecked Sendable {
     var onVideo: (@Sendable (URL) -> Void)?
     var onRecordingStateChange: (@Sendable (Bool) -> Void)?
     var onError: (@Sendable (String) -> Void)?
+    /// Hands over the camera's unique ID, because the device itself can't change threads.
+    var onDeviceChange: (@Sendable (String) -> Void)?
 
     // MARK: - Look
 
@@ -131,6 +136,7 @@ nonisolated final class CameraController: NSObject, @unchecked Sendable {
         configureConnections()
         session.commitConfiguration()
         configured = true
+        onDeviceChange?(device.uniqueID)
         return true
     }
 
@@ -146,14 +152,24 @@ nonisolated final class CameraController: NSObject, @unchecked Sendable {
     private func configureConnections() {
         for output in [videoDataOutput as AVCaptureOutput, photoOutput, movieOutput] {
             guard let connection = output.connection(with: .video) else { continue }
-            if connection.isVideoRotationAngleSupported(90) {
-                connection.videoRotationAngle = 90 // portrait
+            if connection.isVideoRotationAngleSupported(rotationAngle) {
+                connection.videoRotationAngle = rotationAngle
             }
             if connection === videoDataOutput.connection(with: .video),
                connection.isVideoMirroringSupported {
                 connection.automaticallyAdjustsVideoMirroring = false
                 connection.isVideoMirrored = (currentPosition == .front)
             }
+        }
+    }
+
+    func setRotationAngle(_ angle: CGFloat) {
+        sessionQueue.async { [weak self] in
+            guard let self, angle != self.rotationAngle else { return }
+            self.rotationAngle = angle
+            // A clip keeps the angle it started with; the next one picks this up.
+            guard self.configured, !self.movieOutput.isRecording else { return }
+            self.configureConnections()
         }
     }
 
@@ -223,6 +239,7 @@ nonisolated final class CameraController: NSObject, @unchecked Sendable {
         sessionQueue.async { [weak self] in
             guard let self, self.session.isRunning, self.session.outputs.contains(self.movieOutput),
                   !self.movieOutput.isRecording else { return }
+            self.configureConnections()
             let url = FileManager.default.temporaryDirectory
                 .appendingPathComponent("lampa-\(UUID().uuidString).mov")
             self.movieOutput.startRecording(to: url, recordingDelegate: self)
@@ -251,6 +268,7 @@ nonisolated final class CameraController: NSObject, @unchecked Sendable {
                 self.session.addInput(newInput)
                 self.deviceInput = newInput
                 self.currentPosition = newPosition
+                self.onDeviceChange?(device.uniqueID)
             } else if let old = self.deviceInput {
                 self.session.addInput(old)
             }

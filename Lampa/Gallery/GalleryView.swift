@@ -17,9 +17,10 @@ struct GalleryView: View {
     }
     @State private var filter: Filter = .all
 
-    private let columns = [GridItem(.flexible(), spacing: 3),
-                           GridItem(.flexible(), spacing: 3),
-                           GridItem(.flexible(), spacing: 3)]
+    /// Three across on a phone; four on an open iPhone Duo, so the fold falls between frames.
+    private func columns(for width: CGFloat) -> [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: 3), count: width >= 700 ? 4 : 3)
+    }
 
     private var items: [Capture] {
         switch filter {
@@ -37,16 +38,18 @@ struct GalleryView: View {
                 if items.isEmpty {
                     emptyState
                 } else {
-                    ScrollView {
-                        LazyVGrid(columns: columns, spacing: 3) {
-                            ForEach(items) { capture in
-                                NavigationLink(value: capture) {
-                                    GalleryCell(capture: capture, thumbnail: store.thumbnail(for: capture))
+                    GeometryReader { geo in
+                        ScrollView {
+                            LazyVGrid(columns: columns(for: geo.size.width), spacing: 3) {
+                                ForEach(items) { capture in
+                                    NavigationLink(value: capture) {
+                                        GalleryCell(capture: capture, thumbnail: store.thumbnail(for: capture))
+                                    }
+                                    .buttonStyle(.plain)
                                 }
-                                .buttonStyle(.plain)
                             }
+                            .padding(3)
                         }
-                        .padding(3)
                     }
                 }
             }
@@ -110,12 +113,16 @@ private struct GalleryCell: View {
 
     var body: some View {
         ZStack(alignment: .bottomLeading) {
+            // The square sets the size; the picture fills it without stretching the column.
             Rectangle().fill(Palette.chrome)
-            if let thumbnail {
-                Image(uiImage: thumbnail)
-                    .resizable()
-                    .scaledToFill()
-            }
+                .overlay {
+                    if let thumbnail {
+                        Image(uiImage: thumbnail)
+                            .resizable()
+                            .scaledToFill()
+                    }
+                }
+                .clipped()
             LinearGradient(colors: [.clear, .black.opacity(0.5)], startPoint: .center, endPoint: .bottom)
 
             HStack(spacing: 3) {
@@ -128,8 +135,9 @@ private struct GalleryCell: View {
             .foregroundStyle(.white)
             .padding(5)
         }
-        .aspectRatio(1, contentMode: .fill)
-        .clipped()
+        .aspectRatio(1, contentMode: .fit)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(capture.isVideo ? "Video" : "Photo"), \(capture.profile.name) look")
     }
 }

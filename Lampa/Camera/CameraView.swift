@@ -55,8 +55,56 @@ struct CameraView: View {
     }
 
     private var viewfinder: some View {
+        GeometryReader { geo in
+            if let fold = geo.fold, fold.splits {
+                unfoldedViewfinder(fold, width: geo.size.width)
+            } else {
+                fullScreenViewfinder
+            }
+        }
+    }
+
+    /// iPhone Duo unfolded: the whole frame on one side of the fold, the
+    /// controls on the other, so neither covers the picture.
+    private func unfoldedViewfinder(_ fold: Fold, width: CGFloat) -> some View {
+        FoldSplit(fold: viewfinderSplit(fold, width: width)) {
+            VStack(spacing: 14) {
+                topBar
+                Spacer(minLength: 0)
+                MetalPreviewView(renderer: model.renderer, onSurface: model.attachPreview)
+                    .overlay {
+                        if model.flashOverlay { Color.white.transition(.opacity) }
+                    }
+                    .aspectRatio(frameAspect(isLandscape: fold.isVertical), contentMode: .fit)
+                    .clipShape(RoundedRectangle(cornerRadius: Metrics.cornerSmall, style: .continuous))
+                Spacer(minLength: 0)
+            }
+            .padding(18)
+        } second: {
+            VStack {
+                Spacer(minLength: 0)
+                CameraControlsView(model: model, onOpenGallery: { showGallery = true })
+                Spacer(minLength: 0)
+            }
+        }
+    }
+
+    /// Lying flat, a picture can cross the middle: the frame takes the width the
+    /// controls don't need. Folding brings everything back to its own side.
+    private func viewfinderSplit(_ fold: Fold, width: CGFloat) -> Fold {
+        guard fold.isVertical, !fold.isActive else { return fold }
+        return Fold(isVertical: true, first: max(fold.first, width - 350), gap: 0, isActive: false)
+    }
+
+    /// What the sensor records: 4:3 for stills, 16:9 for video.
+    private func frameAspect(isLandscape: Bool) -> CGFloat {
+        let aspect: CGFloat = model.mode == .video ? 16 / 9 : 4 / 3
+        return isLandscape ? aspect : 1 / aspect
+    }
+
+    private var fullScreenViewfinder: some View {
         ZStack {
-            MetalPreviewView(renderer: model.renderer)
+            MetalPreviewView(renderer: model.renderer, onSurface: model.attachPreview)
                 .ignoresSafeArea()
 
             // Shutter flash.
