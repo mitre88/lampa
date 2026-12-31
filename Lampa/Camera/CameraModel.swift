@@ -145,7 +145,10 @@ final class CameraModel {
             }
         }
         controller.onError = { [weak self] message in
-            Task { @MainActor in self?.errorMessage = message }
+            Task { @MainActor in
+                self?.errorMessage = message
+                withAnimation(.easeIn(duration: 0.18)) { self?.flashOverlay = false }
+            }
         }
     }
 
