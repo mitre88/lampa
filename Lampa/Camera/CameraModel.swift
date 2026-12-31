@@ -10,6 +10,7 @@
 
 import SwiftUI
 import AVFoundation
+import CoreImage
 import Photos
 import Observation
 
@@ -47,7 +48,22 @@ final class CameraModel {
     func configure(settings: AppSettings, store: CaptureStore) {
         self.settings = settings
         self.store = store
+
+        #if DEBUG
+        if ScreenshotMode.current != nil {
+            store.installScreenshotFixtures()
+        }
+        #endif
+
         recentThumbnail = store.latestThumbnail
+
+        #if DEBUG
+        if let screenshotMode = ScreenshotMode.current, screenshotMode.isCamera {
+            configureForScreenshot(screenshotMode)
+            return
+        }
+        #endif
+
         if let idx = profiles.firstIndex(where: { $0.id == settings.lastProfileID }) {
             selectedIndex = idx
         }
@@ -71,6 +87,30 @@ final class CameraModel {
             }
         }
     }
+
+    #if DEBUG
+    private func configureForScreenshot(_ screenshotMode: ScreenshotMode) {
+        if let index = profiles.firstIndex(where: { $0.id == screenshotMode.profileID }) {
+            selectedIndex = index
+        }
+        if screenshotMode == .cameraSilverFineTune {
+            adjustments.grain = 0.35
+        }
+        settings?.rollEnabled = true
+        settings?.rollSize = 24
+        settings?.rollRemaining = 17
+        mode = screenshotMode == .cameraNocturneVideo ? .video : .photo
+        controlsExpanded = true
+        availability = .ready
+        renderer.updateLook(profile: selectedProfile, adjust: adjustments)
+
+        let fixtureURL = ScreenshotMode.fixturesDirectory
+            .appendingPathComponent(screenshotMode.fixtureName)
+        if let image = CIImage(contentsOf: fixtureURL) {
+            renderer.enqueue(rawFrame: image)
+        }
+    }
+    #endif
 
     func appDidBecomeActive() {
         guard availability == .ready else { return }
